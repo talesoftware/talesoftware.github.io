@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curse of Erbu RPG</title>
+<meta name="description" content="Shipwrecked on a cursed island. A first-person action RPG for Android.">
+<meta property="og:title" content="Curse of Erbu RPG">
+<meta property="og:description" content="Shipwrecked on a cursed island. A first-person action RPG for Android.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://talesoftware.github.io/erbu/">
+<meta property="og:image" content="https://talesoftware.github.io/erbu/img/cover.jpg">
+<meta name="theme-color" content="#1c1d20">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+main { padding-top: 16px; }
+.cover { display: block; width: 100%; height: auto; border-radius: 10px; }
+.lead { font-size: 1.15rem; margin: 18px 0; text-align: center; }
+.play {
+  display: block; padding: 16px; border-radius: 10px; text-align: center; text-decoration: none;
+  background: var(--gold); color: #1c1d20; font-weight: 700; font-size: 1.15rem;
+}
+.play:active { opacity: .8; }
+.play.second { background: none; color: var(--gold); border: 1px solid var(--gold); margin-top: 12px; }
+.under { text-align: center; margin: 8px 0 24px; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 8px; }
+@media (max-width: 520px) { .shots { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<h1 hidden>Curse of Erbu RPG</h1>
+<img class="cover" src="img/cover.jpg" width="1024" height="500" alt="Curse of Erbu RPG">
+<p class="lead">Shipwrecked on a cursed island.<br>A first-person action RPG for Android.</p>
+
+<a class="play" id="play" href="https://play.google.com/store/apps/details?id=com.talesoftware.erbu">Pre-register on Google Play</a>
+<p class="muted under">Free to start · No ads · Works offline</p>
+
+<div class="card" id="help" hidden>
+  Google Play didn't open? Try this button, or search for <b>Curse of Erbu RPG</b> in Google Play.
+  <a class="play second" href="market://details?id=com.talesoftware.erbu">Open the Google Play app</a>
+</div>
+
+<div class="shots">
+  <img src="img/combat.jpg" width="1024" height="576" alt="Sword fight">
+  <img src="img/town.jpg" width="1024" height="576" alt="The town of Rohbir">
+  <img src="img/troll.jpg" width="1024" height="576" alt="A mountain troll">
+  <img src="img/harbour.jpg" width="1024" height="576" alt="The harbour at night">
+</div>
+
+<footer class="muted">
+  <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <a href="../">TaleSoftware</a>
+</footer>
+</main>
+<script>
+// Some in-app browsers (Instagram, TikTok) block the jump to Google Play: if the page is still visible, show another way.
+document.getElementById("play").addEventListener("click", function () {
+  setTimeout(function () {
+    if (document.visibilityState === "visible" && /Android/i.test(navigator.userAgent))
+      document.getElementById("help").hidden = false;
+  }, 1500);
+});
+</script>
+</body>
+</html>
